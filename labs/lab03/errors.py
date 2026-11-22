@@ -1,4 +1,4 @@
-"""Перетворення помилок шару даних на HTTP-відповіді."""
+"""Перетворення помилок шару даних на HTTP-відповіді"""
 
 import logging
 import sqlite3
@@ -18,7 +18,7 @@ CONFLICT = {409: {"model": ErrorRead, "description": "Конфлікт дани�
 
 @contextmanager
 def translate_errors() -> Iterator[None]:
-    """Перетворити винятки репозиторію на HTTPException."""
+    """Перетворити винятки репозиторію на HTTPException"""
     try:
         yield
     except NotFoundError as exc:

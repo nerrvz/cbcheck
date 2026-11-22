@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS records (
    category_id INTEGER NOT NULL
         CHECK (typeof(category_id) = 'integer' AND category_id > 0),
    value REAL NOT NULL
-       CHECK (typeof(value) IN ('integer', 'real')
+        CHECK (typeof(value) IN ('integer', 'real')
            AND value BETWEEN 0 AND 100),
    status TEXT NOT NULL
        CHECK (status IN ('new', 'in_progress', 'done')),

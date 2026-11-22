@@ -17,7 +17,7 @@ logging.basicConfig(level=logging.INFO, format="[%(levelname)s] %(message)s")
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    """Створити відсутні таблиці під час запуску (дані не змінюються)."""
+    """Створити відсутні таблиці під час запуску (дані не змінюються)"""
     initialize_database()
     yield
 

@@ -1,4 +1,4 @@
-"""Параметризовані SQL-запити (модуль не залежить від FastAPI)."""
+"""Параметризовані SQL-запити (модуль не залежить від FastAPI)"""
 
 from __future__ import annotations
 
@@ -21,15 +21,15 @@ INSERT_RECORD = (
 
 
 class RepositoryError(Exception):
-    """Базова помилка шару доступу до даних."""
+    """Базова помилка шару доступу до даних"""
 
 
 class NotFoundError(RepositoryError):
-    """Запис або категорію не знайдено."""
+    """Запис або категорію не знайдено"""
 
 
 class ConflictError(RepositoryError):
-    """Дублікат унікального значення або порушення зв'язку."""
+    """Дублікат унікального значення або порушення зв'язку"""
 
 
 def _connect() -> sqlite3.Connection:
@@ -39,7 +39,7 @@ def _connect() -> sqlite3.Connection:
 
 
 def _conflict(exc: sqlite3.IntegrityError) -> ConflictError:
-    """Перетворити IntegrityError на зрозумілу помилку без SQL-деталей."""
+    """Перетворити IntegrityError на зрозумілу помилку без SQL-деталей"""
     text = str(exc)
     if "records.code" in text:
         return ConflictError("Запис із таким code вже існує")
