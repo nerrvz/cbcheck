@@ -53,9 +53,7 @@ def _values(data: dict[str, Any]) -> tuple[Any, ...]:
 
 
 def _fetch_record(connection: sqlite3.Connection, record_id: int) -> dict | None:
-    row = connection.execute(
-        RECORD_SELECT + " WHERE r.id = ?", (record_id,)
-    ).fetchone()
+    row = connection.execute(RECORD_SELECT + " WHERE r.id = ?", (record_id,)).fetchone()
     return dict(row) if row else None
 
 
@@ -65,8 +63,6 @@ def _require_category(connection: sqlite3.Connection, category_id: int) -> None:
     ).fetchone()
     if row is None:
         raise NotFoundError("Категорію не знайдено")
-
-
 
 
 def create_category(name: str) -> dict[str, Any]:
@@ -107,8 +103,6 @@ def delete_category(category_id: int) -> None:
             raise NotFoundError("Категорію не знайдено")
 
 
-
-
 def create_record(data: dict[str, Any]) -> dict[str, Any]:
     """Додати запис і повернути його з category_name"""
     with closing(_connect()) as connection:
@@ -132,13 +126,13 @@ def get_record(record_id: int) -> dict[str, Any]:
 
 
 def list_records(
-        *,
-        category_id: int | None = None,
-        status: str | None = None,
-        min_value: float | None = None,
-        q: str | None = None,
-        limit: int = 20,
-        offset: int = 0,
+    *,
+    category_id: int | None = None,
+    status: str | None = None,
+    min_value: float | None = None,
+    q: str | None = None,
+    limit: int = 20,
+    offset: int = 0,
 ) -> list[dict[str, Any]]:
     """Список записів з фільтрами (AND) і поділом на сторінки"""
     conditions: list[str] = []
@@ -212,4 +206,3 @@ def create_records_bulk(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 return [_fetch_record(connection, new_id) for new_id in new_ids]
         except sqlite3.IntegrityError as exc:
             raise _conflict(exc) from exc
-

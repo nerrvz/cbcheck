@@ -85,7 +85,9 @@ def read_arp_entries(path: Path) -> Iterator[ArpEntry]:
                 header_line = handle.readline()
                 handle.seek(0)
             except OSError as exc:
-                raise ArpAuditError(f"Не вдалося прочитати заголовок CSV: {exc}") from exc
+                raise ArpAuditError(
+                    f"Не вдалося прочитати заголовок CSV: {exc}"
+                ) from exc
             delimiter = max((",", ";", "\t"), key=header_line.count)
             if header_line.count(delimiter) == 0:
                 delimiter = ","
@@ -93,7 +95,9 @@ def read_arp_entries(path: Path) -> Iterator[ArpEntry]:
             try:
                 fieldnames = reader.fieldnames
             except (csv.Error, OSError) as exc:
-                raise ArpAuditError(f"Не вдалося розібрати заголовок CSV: {exc}") from exc
+                raise ArpAuditError(
+                    f"Не вдалося розібрати заголовок CSV: {exc}"
+                ) from exc
             if not fieldnames:
                 raise ArpAuditError("У CSV немає заголовка")
             columns = [c.strip().lower().replace(" ", "") for c in fieldnames if c]
@@ -131,6 +135,7 @@ def read_arp_entries(path: Path) -> Iterator[ArpEntry]:
                 if len(parts) < 2 or parts[0].lower() in {"ip", "address", "#"}:
                     continue
                 yield ArpEntry(line_no, parts[0], parts[1], *parts[2:4])
+
 
 def split_entries(
     entries: Iterator[ArpEntry],
@@ -180,7 +185,9 @@ def setup_logging(log_file: Path | None) -> None:
         force=True,
     )
     if file_error:
-        logger.warning("Журнал у файл вимкнено, не вдалося відкрити %s: %s", log_file, file_error)
+        logger.warning(
+            "Журнал у файл вимкнено, не вдалося відкрити %s: %s", log_file, file_error
+        )
 
 
 def save_report(
@@ -206,13 +213,17 @@ def save_report(
     }
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        path.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
     except OSError as exc:
         raise ArpAuditError(f"Не вдалося зберегти звіт {path}: {exc}") from exc
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--arp-file", type=Path, required=True, help="CSV/текстова ARP-таблиця")
+    parser.add_argument(
+        "--arp-file", type=Path, required=True, help="CSV/текстова ARP-таблиця"
+    )
     parser.add_argument("--output-json", type=Path, help="Шлях до JSON-звіту")
     parser.add_argument(
         "--detect-spoofing",
@@ -252,12 +263,18 @@ def _analyze(args: argparse.Namespace) -> int:
         print("[ALERT] MAC Address Duplicate Conflict!")
         print(f"MAC Address: {c.mac} associated with MULTIPLE IP addresses:")
         for e in c.entries:
-            print(f"  - {e.ip} (iface: {e.interface or '-'}, type: {e.entry_type or '-'})")
+            print(
+                f"  - {e.ip} (iface: {e.interface or '-'}, type: {e.entry_type or '-'})"
+            )
         print("-> POSSIBLE MAN-IN-THE-MIDDLE / ARP-SPOOFING ATTACK!")
-        logger.critical("ARP-spoofing suspect: MAC %s -> IPs %s", c.mac, ", ".join(c.ips))
+        logger.critical(
+            "ARP-spoofing suspect: MAC %s -> IPs %s", c.mac, ", ".join(c.ips)
+        )
 
     if args.output_json:
-        save_report(args.output_json, args.arp_file, total, len(valid), invalid, conflicts)
+        save_report(
+            args.output_json, args.arp_file, total, len(valid), invalid, conflicts
+        )
         logger.info("Report saved to %s", args.output_json)
 
     return EXIT_CONFLICTS if conflicts else EXIT_OK

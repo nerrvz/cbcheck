@@ -21,31 +21,31 @@ RecordId = Annotated[int, Path(gt=0, description="Ідентифікатор з�
     description="Фільтри поєднуються через AND; сортування за id зростанням.",
 )
 def list_records(
-        category_id: Annotated[
-            int | None, Query(gt=0, description="Лише записи цієї категорії")
-        ] = None,
-        status: Annotated[Status | None, Query(description="Лише цей статус")] = None,
-        min_value: Annotated[
-            float | None,
-            Query(
-                ge=VALUE_MIN,
-                le=VALUE_MAX,
-                allow_inf_nan=False,
-                description="value >= min_value",
-            ),
-        ] = None,
-        q: Annotated[
-            str | None,
-            Query(
-                min_length=1,
-                max_length=120,
-                description="Буквальний підрядок у title (з урахуванням регістру)",
-            ),
-        ] = None,
-        limit: Annotated[
-            int, Query(ge=1, le=100, description="Максимальна кількість записів")
-        ] = 20,
-        offset: Annotated[int, Query(ge=0, description="Скільки записів пропустити")] = 0,
+    category_id: Annotated[
+        int | None, Query(gt=0, description="Лише записи цієї категорії")
+    ] = None,
+    status: Annotated[Status | None, Query(description="Лише цей статус")] = None,
+    min_value: Annotated[
+        float | None,
+        Query(
+            ge=VALUE_MIN,
+            le=VALUE_MAX,
+            allow_inf_nan=False,
+            description="value >= min_value",
+        ),
+    ] = None,
+    q: Annotated[
+        str | None,
+        Query(
+            min_length=1,
+            max_length=120,
+            description="Буквальний підрядок у title (з урахуванням регістру)",
+        ),
+    ] = None,
+    limit: Annotated[
+        int, Query(ge=1, le=100, description="Максимальна кількість записів")
+    ] = 20,
+    offset: Annotated[int, Query(ge=0, description="Скільки записів пропустити")] = 0,
 ) -> list[dict[str, Any]]:
     with translate_errors():
         return repository.list_records(
@@ -79,7 +79,7 @@ def create_record(payload: RecordCreate) -> dict[str, Any]:
     responses={**NOT_FOUND, **CONFLICT},
 )
 def create_records_bulk(
-        payload: Annotated[list[RecordCreate], Body(min_length=1, max_length=100)],
+    payload: Annotated[list[RecordCreate], Body(min_length=1, max_length=100)],
 ) -> list[dict[str, Any]]:
     with translate_errors():
         return repository.create_records_bulk([item.model_dump() for item in payload])

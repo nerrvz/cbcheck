@@ -41,7 +41,7 @@ def create_category(payload: CategoryCreate) -> dict[str, Any]:
     responses={**NOT_FOUND, **CONFLICT},
 )
 def delete_category(
-        category_id: Annotated[int, Path(gt=0, description="Ідентифікатор категорії")],
+    category_id: Annotated[int, Path(gt=0, description="Ідентифікатор категорії")],
 ) -> Response:
     with translate_errors():
         repository.delete_category(category_id)
