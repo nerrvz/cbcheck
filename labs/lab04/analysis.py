@@ -3,34 +3,13 @@ from __future__ import annotations
 import math
 from typing import Any
 
-# variant: (threshold, field, expected)
+# variant: (threshold, field, expected); цей проєкт реалізує лише варіант 11
 RULES: dict[int, tuple[float, str, str]] = {
-    1: (7.0, "attackVector", "NETWORK"),
-    2: (8.0, "attackComplexity", "LOW"),
-    3: (7.0, "privilegesRequired", "NONE"),
-    4: (8.0, "userInteraction", "NONE"),
-    5: (7.0, "confidentialityImpact", "HIGH"),
-    6: (7.0, "integrityImpact", "HIGH"),
-    7: (7.0, "availabilityImpact", "HIGH"),
-    8: (9.0, "scope", "CHANGED"),
-    9: (5.0, "attackVector", "LOCAL"),
-    10: (6.0, "privilegesRequired", "LOW"),
     11: (6.0, "userInteraction", "REQUIRED"),
-    12: (6.0, "confidentialityImpact", "LOW"),
-    13: (6.0, "integrityImpact", "LOW"),
-    14: (6.0, "availabilityImpact", "LOW"),
-    15: (8.0, "attackComplexity", "HIGH"),
 }
 
 ALLOWED_VALUES: dict[str, tuple[str, ...]] = {
-    "attackVector": ("NETWORK", "ADJACENT_NETWORK", "LOCAL", "PHYSICAL"),
-    "attackComplexity": ("LOW", "HIGH"),
-    "privilegesRequired": ("NONE", "LOW", "HIGH"),
     "userInteraction": ("NONE", "REQUIRED"),
-    "scope": ("UNCHANGED", "CHANGED"),
-    "confidentialityImpact": ("NONE", "LOW", "HIGH"),
-    "integrityImpact": ("NONE", "LOW", "HIGH"),
-    "availabilityImpact": ("NONE", "LOW", "HIGH"),
 }
 
 
@@ -141,7 +120,7 @@ def build_report(
     record: dict[str, Any] | None, cve_id: str, variant: int
 ) -> dict[str, Any]:
     if isinstance(variant, bool) or variant not in RULES:
-        raise ValueError("Некоректний номер варіанта")
+        raise ValueError("Правило для цього варіанта не реалізовано")
     threshold, field, expected = RULES[variant]
     report: dict[str, Any] = {
         "cve_id": cve_id,

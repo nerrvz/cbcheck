@@ -22,7 +22,6 @@ def cve_argument(value: str) -> str:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Створити парсер аргументів."""
     parser = argparse.ArgumentParser(prog="python -m labs.lab04.main")
     parser.add_argument("--cve", required=True, type=cve_argument)
     parser.add_argument("--input", type=Path, help="локальна відповідь NVD (JSON)")

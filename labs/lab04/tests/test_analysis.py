@@ -67,15 +67,8 @@ def test_not_found():
     assert report["cve_id"] == CVE
     assert report["variant"] == 11
     assert report["rule"]["field"] == "userInteraction"
-    for key in (
-        "description",
-        "vuln_status",
-        "cvss_version",
-        "score",
-        "score_source",
-        "vector",
-        "observed",
-    ):
+    for key in ("description", "vuln_status", "cvss_version", "score",
+                "score_source", "vector", "observed"):
         assert report[key] is None
 
 
@@ -115,9 +108,8 @@ def test_invalid_field_raises(bad_value):
         report_for(payload([metric(9.0, bad_value)]))
 
 
-@pytest.mark.parametrize(
-    "bad_score", ["9.8", True, -0.1, 10.1, float("nan"), float("inf"), None]
-)
+@pytest.mark.parametrize("bad_score", ["9.8", True, -0.1, 10.1, float("nan"),
+                                       float("inf"), None])
 def test_invalid_score_raises(bad_score):
     with pytest.raises(ValueError):
         report_for(payload([metric(bad_score, "REQUIRED")]))
@@ -161,6 +153,12 @@ def test_wrong_metrics_types_raise():
     data["vulnerabilities"][0]["cve"]["metrics"] = None
     with pytest.raises(ValueError):
         analysis.extract_record(data, CVE)
+
+
+@pytest.mark.parametrize("variant", [1, 10, 12, 0, True])
+def test_other_variants_are_not_implemented(variant):
+    with pytest.raises(ValueError):
+        analysis.build_report(None, CVE, variant)
 
 
 def test_payload_is_not_modified():
